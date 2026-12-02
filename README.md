@@ -1,4 +1,4 @@
-# TestSmith---Intelligent-Unit-Test-Engineer
+# TestSmith - Intelligent-Unit-Test-Engineer
 Gen AI &amp; DL Sem Project
 
 1. Brief description
