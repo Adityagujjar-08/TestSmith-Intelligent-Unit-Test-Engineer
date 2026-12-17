@@ -5,6 +5,7 @@ import json
 import random
 import re
 import urllib.request
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -103,7 +104,9 @@ def load_mbpp_tasks(cache_dir: Path = Path("data/raw")) -> list[MbppTask]:
         if not _is_eligible_task(row):
             continue
         code = row["code"]
-        norm_code = ast.unparse(ast.parse(code)) + "\n"
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", SyntaxWarning)
+            norm_code = ast.unparse(ast.parse(code)) + "\n"
         fn_name, signature = _extract_function_info(norm_code)
         test_list = [str(t).strip() for t in row["test_list"] if str(t).strip()]
         fn_name = _extract_func_from_asserts(test_list, fn_name)
