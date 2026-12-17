@@ -2,3 +2,5 @@
 *.py[cod]
 *$py.class
 .pytest_cache/
+
+data/raw/
