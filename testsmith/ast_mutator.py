@@ -15,6 +15,14 @@ class Mutant:
     source: str
     split: str = "public"
 
+    @property
+    def id(self) -> str:
+        return self.mutant_id
+
+    @property
+    def category(self) -> str:
+        return self.operator
+
 
 @dataclass
 class MutationSet:
