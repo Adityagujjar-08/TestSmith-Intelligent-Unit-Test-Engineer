@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testsmith"
+version = "1.0.0"
+description = "TestSmith - intelligent unit-test engineer (LLM test generation + mutation-based evaluation)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["pytest>=8.0", "coverage>=7.4"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40", "openai>=1.40"]
+dashboard = ["streamlit>=1.35", "pandas>=2.0"]
+dev = ["pytest-cov>=5.0", "streamlit>=1.35", "pandas>=2.0"]
+
+[tool.setuptools.packages.find]
+include = ["testsmith*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
